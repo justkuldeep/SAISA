@@ -1,0 +1,47 @@
+# ---- Dependencies ----
+node_modules/
+**/node_modules/
+
+# ---- Environment / secrets ----
+.env
+*.env
+.env.*
+!.env.example
+
+# ---- Python virtualenv ----
+.venv/
+__pycache__/
+*.pyc
+
+# ---- Flutter / Dart build artifacts ----
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.metadata
+*.iml
+.idea/
+**/.gradle/
+**/Pods/
+
+# ---- Logs / temp / misc output ----
+*.log
+output.txt
+test.txt
+test_output.txt
+node_ver.txt
+
+# ---- OS files ----
+.DS_Store
+Thumbs.db
+
+# ---- Markdown: ignore all except README.md ----
+*.md
+!README.md
+!**/README.md
+
+# ---- Folders not part of the published app ----
+/frontend/
+/UI/
+/assets/
+/Project-Context/

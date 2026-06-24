@@ -1,0 +1,24 @@
+
+Prompt: "Only Kuldeep, Arpit, and roll 5 are present"
+  Mode:      present_list
+  Present:   0818CL231037, 0818CL231010, 0818CL231005
+  Absent:    —
+  Late:      —
+  Unresolved:none
+  Reasoning: The faculty listed students who are present, implying all others are absent.
+
+Prompt: "Absent: Anshika, 7, 0818CL231004"
+  Mode:      absent_list
+  Present:   —
+  Absent:    0818CL231008, 0818CL231007, 0818CL231004
+  Late:      —
+  Unresolved:none
+  Reasoning: The faculty listed Anshika, student number 7, and enrollment number 0818CL231004 as absent.
+
+Prompt: "Late: 1, 2, 3"
+  Mode:      late_list
+  Present:   —
+  Absent:    —
+  Late:      0818CL231001, 0818CL231002, 0818CL231003
+  Unresolved:none
+  Reasoning: The faculty indicated that students 1, 2, and 3 are late.

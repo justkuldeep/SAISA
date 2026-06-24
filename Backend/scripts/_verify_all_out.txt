@@ -1,0 +1,55 @@
+SAISA verify — term=2025-ODD
+
+PASS  actors resolved  — sukrati=true sheetal=true kuldeep=true adarsh=true faculty=true
+
+== RBAC ==
+PASS  Sukrati has class_coordinator(group) role
+PASS  canReviewRequest: Sukrati CAN review her Group-1 student
+PASS  canReviewRequest: Sheetal CANNOT review a Group-1 student (other group)
+PASS  canReviewRequest: non-coordinator faculty rejected
+
+== Summary maintenance ==
+PASS  bumpDaily increments subject held by 1  — 19 -> 20
+PASS  bumpDaily rolls up overall classHeld in the same call  — 249 -> 250
+
+== Feature 1: Issue Solver ==
+PASS  create correction → 201  — status=201
+PASS  correction assignedTo = Group-1 coordinator (Sukrati)
+PASS  duplicate correction blocked → 409  — status=409
+PASS  Sukrati inbox contains the request
+PASS  Sheetal approve → 403  — status=403
+PASS  Sukrati approve → 200  — status=200
+PASS  approve created exactly one correction attendance row  — rows=1
+PASS  approve bumped subject summary held by 1  — 28 -> 29
+PASS  request marked approved + facultyNote saved
+PASS  re-approve blocked → 409  — status=409
+
+== Feature 2: Threshold Tracker ==
+PASS  threshold self-read → 200
+PASS  threshold values match manual recompute  — subj 10/18 mustAttend=14 canMiss=0
+PASS  Kuldeep flagged defaulter in threshold overall  — classPct=57.66
+PASS  Sukrati can read her student's threshold → 200
+PASS  a student is blocked from another student's threshold → 403  — status=403
+
+== Feature 3: Anomaly Detection ==
+PASS  known anomaly student (Aaradhya) appears  — found 1 anomalies
+PASS  normal student (Adarsh) is NOT flagged anomaly
+
+== Feature 4: CSV Report ==
+PASS  report job completed  — status=completed error=
+PASS  report row count = 40 (Group 1)  — rows=40
+PASS  report CSV file written  — C:\Users\kulde\OneDrive\Desktop\MinorProject\project\Backend\reports\6a3b856c28e1d25bd316beda.csv
+PASS  CSV header has per-subject Theory/Lab + Defaulter columns
+PASS  defaulter (Kuldeep) row marked YES
+
+== Feature 5: Parent Messages ==
+PASS  parent-message generation created >=1 pending  — created=1 skipped=1 total=2
+PASS  Kuldeep parent notification exists, pending, with name + % payload  — channel=sms status=pending msg="Dear Parent, this is an attendance alert from IIST. Your ward KULDEEP "
+PASS  parent notification carries guardian contact  — +910818231037
+PASS  re-generate is idempotent (no new for same defaulters)  — created=0 skipped=2
+PASS  delivery marked messages sent  — sent=1 failed=0
+PASS  Kuldeep notification now sent
+
+════════════════════════════════════════
+RESULT: 35 passed, 0 failed
+════════════════════════════════════════

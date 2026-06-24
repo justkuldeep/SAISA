@@ -1,0 +1,36 @@
+Mode: APPLY | term=2025-ODD
+
+DEFAULTER: KULDEEP  SONI (0818CL231037)
+[APPLY]   subject 6a3b82b6e7ee8101e6011ac3/lab: 13/18 -> 10/18
+[APPLY]   subject 6a3b82b6e7ee8101e6011ac3/theory: 21/27 -> 16/27
+[APPLY]   subject 6a3b82b6e7ee8101e6011ac6/lab: 16/18 -> 10/18
+[APPLY]   subject 6a3b82b6e7ee8101e6011ac6/theory: 18/20 -> 12/20
+[APPLY]   subject 6a3b82b6e7ee8101e6011ac9/theory: 24/26 -> 15/26
+[APPLY]   subject 6a3b82b6e7ee8101e6011acc/lab: 16/18 -> 10/18
+[APPLY]   subject 6a3b82b6e7ee8101e6011acc/theory: 23/28 -> 16/28
+[APPLY]   subject 6a3b82b6e7ee8101e6011acf/lab: 13/14 -> 8/14
+[APPLY]   subject 6a3b82b6e7ee8101e6011ad2/theory: 17/20 -> 12/20
+[APPLY]   subject 6a3b82b6e7ee8101e6011ad5/lab: 15/18 -> 10/18
+[APPLY]   subject 6a3b82b6e7ee8101e6011ad5/theory: 25/27 -> 16/27
+[APPLY]   subject 6a3b82b6e7ee8101e6011ad8/theory: 9/14 -> 8/14
+  scaled 12 subject summaries to ~60%
+  => classPct=57.66 activityPct=88.89 overallPct=58.75 defaulter=true anomaly=false
+
+ANOMALY: AARADHYA  RASSAY (0818CL231001)
+[APPLY]   subject 6a3b82b6e7ee8101e6011ac3/lab: 18/18 -> 5/18
+[APPLY]   subject 6a3b82b6e7ee8101e6011ac3/theory: 23/27 -> 8/27
+[APPLY]   subject 6a3b82b6e7ee8101e6011ac6/lab: 17/18 -> 5/18
+[APPLY]   subject 6a3b82b6e7ee8101e6011ac6/theory: 15/20 -> 6/20
+[APPLY]   subject 6a3b82b6e7ee8101e6011ac9/theory: 25/26 -> 7/26
+[APPLY]   subject 6a3b82b6e7ee8101e6011acc/lab: 16/18 -> 5/18
+[APPLY]   subject 6a3b82b6e7ee8101e6011acc/theory: 24/28 -> 8/28
+[APPLY]   subject 6a3b82b6e7ee8101e6011acf/lab: 13/14 -> 4/14
+[APPLY]   subject 6a3b82b6e7ee8101e6011ad2/theory: 19/20 -> 6/20
+[APPLY]   subject 6a3b82b6e7ee8101e6011ad5/lab: 14/18 -> 5/18
+[APPLY]   subject 6a3b82b6e7ee8101e6011ad5/theory: 26/27 -> 8/27
+[APPLY]   subject 6a3b82b6e7ee8101e6011ad8/theory: 10/14 -> 4/14
+  scaled 12 subject summaries to ~30%
+[APPLY]   activity -> 9/10
+  => classPct=28.63 activityPct=90 overallPct=31.01 defaulter=true anomaly=true
+
+APPLIED.

@@ -261,6 +261,28 @@ class _FacultyDashboardScreenState extends State<FacultyDashboardScreen> {
                   children: [
                     Expanded(
                       child: _QuickActionButton(
+                        label: 'Correction Inbox',
+                        icon: Icons.inbox_rounded,
+                        color: AppTheme.primary,
+                        onTap: () => context.push('/corrections/inbox'),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _QuickActionButton(
+                        label: 'CSV Report',
+                        icon: Icons.download_rounded,
+                        color: AppTheme.warning,
+                        onTap: () => context.push('/coordinator/reports'),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _QuickActionButton(
                         label: 'Issue Chats (Coordinator)',
                         icon: Icons.chat_bubble_outline_rounded,
                         color: AppTheme.info,

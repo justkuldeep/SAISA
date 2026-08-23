@@ -6,6 +6,7 @@ import {
   exportStudentReport,
   createReportJob,
   getReportJob,
+  getMyReportGroups,
   downloadReportJob,
 } from "../controllers/reportController.js";
 import { protect } from "../middleware/auth.js";
@@ -28,6 +29,9 @@ router.get(
 );
 
 // ── Feature 4 — async section/group CSV report jobs ───────────────────────────
+// NOTE: keep the static "/my-groups" route BEFORE the "/:jobId" param route,
+// otherwise Express captures "my-groups" as a jobId.
+router.get("/my-groups", loadRoles, requireRole("faculty", "class_coordinator"), getMyReportGroups);
 router.post("/", loadRoles, requireRole("faculty", "class_coordinator"), createReportJob);
 router.get("/:jobId/download", loadRoles, downloadReportJob);
 router.get("/:jobId", loadRoles, getReportJob);

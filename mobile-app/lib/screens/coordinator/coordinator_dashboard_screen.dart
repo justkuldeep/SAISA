@@ -142,6 +142,30 @@ class _CoordinatorDashboardScreenState
                   riskSummary: _riskSummary,
                   anomalyCount: _anomalyResult?.anomalies.length ?? 0,
                 ),
+                const SizedBox(height: 16),
+
+                // ── Quick actions: correction inbox + CSV report ─────────
+                Row(
+                  children: [
+                    Expanded(
+                      child: _ActionTile(
+                        label: 'Correction Inbox',
+                        icon: Icons.inbox_rounded,
+                        color: AppTheme.primary,
+                        onTap: () => context.push('/corrections/inbox'),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _ActionTile(
+                        label: 'CSV Report',
+                        icon: Icons.download_rounded,
+                        color: AppTheme.secondary,
+                        onTap: () => context.push('/coordinator/reports'),
+                      ),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 24),
 
                 // ── Anomaly alerts ───────────────────────────────────────
@@ -555,6 +579,49 @@ class _StatPill extends StatelessWidget {
         '$label: $value',
         style:
             TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w600),
+      ),
+    );
+  }
+}
+
+class _ActionTile extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final Color color;
+  final VoidCallback onTap;
+  const _ActionTile({
+    required this.label,
+    required this.icon,
+    required this.color,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: color.withValues(alpha: 0.3)),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: color, size: 22),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                label,
+                style: TextStyle(
+                    color: color, fontSize: 13, fontWeight: FontWeight.w600),
+              ),
+            ),
+            const Icon(Icons.chevron_right_rounded,
+                color: AppTheme.textMuted, size: 18),
+          ],
+        ),
       ),
     );
   }

@@ -26,6 +26,7 @@ import VerificationRequest from "../models/VerificationRequest.js";
 import Event from "../models/Event.js"; // ensure "Event" model is registered for populate
 import User from "../models/User.js";
 import ReportJob from "../models/ReportJob.js";
+import StudentGroup from "../models/StudentGroup.js";
 import ActivityLog from "../models/ActivityLog.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import { successResponse, errorResponse } from "../utils/response.js";
@@ -406,6 +407,37 @@ export const createReportJob = asyncHandler(async (req, res) => {
   });
 
   return successResponse(res, 202, "Report job queued.", { jobId: job._id, status: job.status });
+});
+
+// ── GET /api/reports/my-groups  (faculty / coordinator) ───────────────────────
+// Returns the groups the caller may run a section/group CSV report on. A
+// coordinator sees only the groups they own; faculty/admin see all active
+// groups. Used by the app to populate the "generate report" picker.
+export const getMyReportGroups = asyncHandler(async (req, res) => {
+  const roles = await getEffectiveRoles(req.user);
+
+  let filter = { isActive: true };
+  if (!isAdmin(roles) && !hasRole(roles, "faculty")) {
+    const owned = coordinatorGroupIds(roles);
+    if (owned.length === 0) {
+      return successResponse(res, 200, "No groups in your scope.", { groups: [] });
+    }
+    filter = { _id: { $in: owned }, isActive: true };
+  }
+
+  const groups = await StudentGroup.find(filter)
+    .select("label memberCount sectionId")
+    .sort({ label: 1 })
+    .lean();
+
+  return successResponse(res, 200, "Report groups.", {
+    groups: groups.map((g) => ({
+      groupId: g._id,
+      label: g.label,
+      memberCount: g.memberCount,
+      sectionId: g.sectionId,
+    })),
+  });
 });
 
 // ── GET /api/reports/:jobId  (owner / faculty / coordinator) ──────────────────

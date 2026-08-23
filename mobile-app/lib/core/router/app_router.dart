@@ -9,6 +9,7 @@ import '../../screens/student/student_attendance_screen.dart';
 import '../../screens/student/student_events_screen.dart';
 import '../../screens/student/student_activity_screen.dart';
 import '../../screens/student/student_profile_screen.dart';
+import '../../screens/student/student_corrections_screen.dart';
 import '../../screens/faculty/faculty_shell.dart';
 import '../../screens/faculty/faculty_dashboard_screen.dart';
 import '../../screens/faculty/faculty_events_screen.dart';
@@ -23,7 +24,9 @@ import '../../screens/coordinator/coordinator_students_screen.dart';
 import '../../screens/coordinator/coordinator_events_screen.dart';
 import '../../screens/coordinator/coordinator_profile_screen.dart';
 import '../../screens/coordinator/coordinator_risk_screen.dart';
+import '../../screens/coordinator/coordinator_reports_screen.dart';
 import '../../screens/shared/notifications_screen.dart';
+import '../../screens/shared/correction_inbox_screen.dart';
 import '../../screens/shared/event_detail_screen.dart';
 import '../../screens/shared/activity_log_screen.dart';
 import '../../screens/shared/issue_chat_screen.dart';
@@ -241,6 +244,20 @@ GoRouter createRouter(AuthProvider authProvider) {
       GoRoute(
         path: '/notifications',
         builder: (_, __) => const NotificationsScreen(),
+      ),
+      // Feature 1 — Attendance Issue Solver (CorrectionRequest flow)
+      GoRoute(
+        path: '/student/corrections',
+        builder: (_, __) => const StudentCorrectionsScreen(),
+      ),
+      GoRoute(
+        path: '/corrections/inbox',
+        builder: (_, __) => const CorrectionInboxScreen(),
+      ),
+      // Feature 4 — async CSV report (coordinator)
+      GoRoute(
+        path: '/coordinator/reports',
+        builder: (_, __) => const CoordinatorReportsScreen(),
       ),
       GoRoute(
         path: '/activity-log',

@@ -382,6 +382,15 @@ class _QuickActions extends StatelessWidget {
           children: [
             Expanded(
               child: _ActionButton(
+                label: 'Attendance Queries',
+                icon: Icons.fact_check_outlined,
+                color: AppTheme.warning,
+                onTap: () => context.push('/student/corrections'),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _ActionButton(
                 label: 'Issue Chats (Activity Log)',
                 icon: Icons.chat_bubble_outline_rounded,
                 color: AppTheme.accent,
